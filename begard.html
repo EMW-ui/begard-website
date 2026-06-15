@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>begard - Immobilien Dienstleistungen Hamburg</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #d97706;
+            --primary-light: #f97316;
+            --accent: #b45309;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --border: #e5e7eb;
+            --bg-light: #f9fafb;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: white;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -1px;
+        }
+
+        .logo-sub {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            font-weight: 400;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            color: var(--text-dark);
+            cursor: pointer;
+            font-size: 0.95rem;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        nav button:hover,
+        nav button.active {
+            color: var(--primary-light);
+        }
+
+        nav button.active::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--primary-light);
+            border-radius: 1.5px;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.75rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: var(--primary);
+            padding: 0.9rem 2.2rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-size: 1rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            padding: 3rem 0 2rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            margin-bottom: 0.75rem;
+            color: var(--primary);
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            max-width: 550px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+        }
+
+        /* Feature Cards */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            padding: 2rem 0;
+        }
+
+        .feature-card {
+            padding: 2rem;
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .feature-card i {
+            font-size: 2.5rem;
+            color: var(--primary-light);
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.75rem;
+            color: var(--primary);
+        }
+
+        .feature-card p {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 2rem 0;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2.5rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .service-card:hover {
+            border-color: var(--primary-light);
+            box-shadow: 0 12px 24px rgba(30, 58, 138, 0.12);
+            transform: translateY(-6px);
+        }
+
+        .service-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.35rem;
+        }
+
+        .service-card p {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card i {
+            font-size: 2rem;
+            color: var(--primary-light);
+            margin-bottom: 1rem;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            padding: 2rem 0;
+        }
+
+        .about-text h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .about-text p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .about-image {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(13, 71, 161, 0.1) 100%);
+            height: 400px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        /* References */
+        .references-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 2rem 0;
+        }
+
+        .reference-card {
+            background: var(--bg-light);
+            padding: 2rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-light);
+        }
+
+        .reference-card p {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .reference-author {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Contact Section */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            padding: 2rem 0;
+        }
+
+        .contact-info {
+            background: var(--bg-light);
+            padding: 2.5rem;
+            border-radius: 8px;
+        }
+
+        .contact-info h3 {
+            color: var(--primary);
+            margin-bottom: 2rem;
+            font-size: 1.3rem;
+        }
+
+        .contact-item {
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .contact-item i {
+            color: var(--primary-light);
+            font-size: 1.3rem;
+            width: 30px;
+        }
+
+        .contact-item a {
+            color: var(--primary-light);
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        .contact-form {
+            background: var(--bg-light);
+            padding: 2.5rem;
+            border-radius: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.6rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.85rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border 0.3s, box-shadow 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 140px;
+        }
+
+        .submit-button {
+            background: var(--primary);
+            color: white;
+            padding: 0.85rem 2rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .submit-button:hover {
+            background: var(--accent);
+        }
+
+        /* Impressum */
+        .impressum-content {
+            background: var(--bg-light);
+            padding: 3rem;
+            border-radius: 8px;
+            line-height: 1.9;
+            padding: 2rem 0;
+        }
+
+        .impressum-content h3 {
+            color: var(--primary);
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .impressum-content p {
+            color: var(--text-light);
+            margin-bottom: 0.75rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 3rem 0 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1.2rem;
+            font-size: 1.05rem;
+        }
+
+        .footer-section a,
+        .footer-section p {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            margin-bottom: 0.6rem;
+            display: block;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 2rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                padding: 0 1rem;
+            }
+
+            nav ul {
+                gap: 1.5rem;
+            }
+
+            nav button {
+                font-size: 0.85rem;
+            }
+
+            nav button.active::after {
+                bottom: -8px;
+            }
+
+            .hero {
+                padding: 3rem 0;
+            }
+
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .about-grid,
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                height: 300px;
+            }
+
+            .section-header h2 {
+                font-size: 1.75rem;
+            }
+
+            .impressum-content {
+                padding: 1rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div>
+                <div class="logo">begard</div>
+                <div class="logo-sub">Immobilien Dienstleistungen</div>
+            </div>
+            <nav>
+                <ul>
+                    <li><button class="nav-btn active" data-page="home">Startseite</button></li>
+                    <li><button class="nav-btn" data-page="about">Über Uns</button></li>
+                    <li><button class="nav-btn" data-page="services">Leistungen</button></li>
+                    <li><button class="nav-btn" data-page="references">Referenzen</button></li>
+                    <li><button class="nav-btn" data-page="contact">Kontakt</button></li>
+                    <li><button class="nav-btn" data-page="impressum">Impressum</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <section class="hero">
+            <div class="container">
+                <h1>Ihre Immobilie in besten Händen</h1>
+                <p>Professionelle Hausmeisterdienste und Immobilienmanagement für Hamburg und Umgebung</p>
+                <button class="cta-button" onclick="document.querySelector('[data-page=contact]').click()">Kontaktieren Sie uns</button>
+            </div>
+        </section>
+
+        <section class="container">
+            <div class="section-header">
+                <h2>Warum begard?</h2>
+                <p>Mit über 30 Jahren Erfahrung bieten wir zuverlässige und professionelle Dienstleistungen</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-building"></i>
+                    <h3>Professionell</h3>
+                    <p>Erfahrenes Team mit umfassender Expertise in Immobilienverwaltung und Hausmeisterdiensten.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-handshake"></i>
+                    <h3>Zuverlässig</h3>
+                    <p>Pünktliche und gewissenhafte Durchführung aller Aufträge mit höchster Qualität.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-star"></i>
+                    <h3>Kundenorientiert</h3>
+                    <p>Persönliche Betreuung und schnelle Reaktion auf Ihre Anliegen und Wünsche.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- About Page -->
+    <div id="about" class="page">
+        <section class="container">
+            <div class="section-header">
+                <h2>Über begard</h2>
+                <p>Unser Unternehmen und unsere Werte</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-text">
+                    <h2>Gegründet mit Leidenschaft</h2>
+                    <p>begard ist Ihr kompetenter Partner für Immobilien Dienstleistungen in Hamburg. Mit langjähriger Erfahrung bieten wir professionelle Hausmeisterdienste und Immobilienmanagement für Wohnhäuser und Gewerbeimmobilien.</p>
+                    <p>Unser Team unter der Leitung von Roland Wagner setzt sich für höchste Qualität und Kundenzufriedenheit ein. Wir verstehen die Anforderungen unserer Kunden und liefern maßgeschneiderte Lösungen für ihre Immobilien.</p>
+                    <p><strong>"Erfolg ist Teamgeist"</strong> - Diese Maxime von Otto Happel prägt unser tägliches Handeln. Wir arbeiten eng mit unseren Kunden zusammen, um ihre Immobilien optimal zu verwalten und instand zu halten.</p>
+                </div>
+                <div class="about-image">
+                    <div>Ihre Immobilie ist bei uns in sicheren Händen</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Services Page -->
+    <div id="services" class="page">
+        <section class="container">
+            <div class="section-header">
+                <h2>Unsere Leistungen</h2>
+                <p>Umfassende Dienstleistungen rund um Ihre Immobilie</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-tools"></i>
+                    <h3>Hausmeisterdienste</h3>
+                    <p>Professionelle Wartung und Instandhaltung Ihrer Immobilie durch unser erfahrenes Team. Von kleinen Reparaturen bis zu größeren Instandhaltungsarbeiten.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-calendar"></i>
+                    <h3>Regelmäßige Wartung</h3>
+                    <p>Planmäßige Inspektionen und Wartungsarbeiten zur Sicherung des Wertes Ihrer Immobilie und zur Vermeidung größerer Schäden.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Gartenpflege</h3>
+                    <p>Professionelle Grünflächenpflege und Gartengestaltung für Ihre Grünanlagen und Außenbereiche.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-snowflake"></i>
+                    <h3>Winterdienste</h3>
+                    <p>Zuverlässige Schneeräumung und Straßenreinigung während der Wintermonate für sichere Zugänge.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Immobilienmanagement</h3>
+                    <p>Umfassendes Management Ihrer Immobilie inklusive Mieterverwaltung, Buchhaltung und Abrechnung.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>Facility Management</h3>
+                    <p>Komplettes Facility Management für Wohn- und Gewerbegebäude zur Gewährleistung eines optimalen Zustandes.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- References Page -->
+    <div id="references" class="page">
+        <section class="container">
+            <div class="section-header">
+                <h2>Referenzen</h2>
+                <p>Das sagen unsere zufriedenen Kunden</p>
+            </div>
+            <div class="references-grid">
+                <div class="reference-card">
+                    <p>"Begard kümmert sich zuverlässig um unsere Immobilien. Die Arbeit ist professionell und pünktlich. Wir sind sehr zufrieden!"</p>
+                    <p class="reference-author">Immobilienverwaltung Hamburg</p>
+                </div>
+                <div class="reference-card">
+                    <p>"Kompetentes Team, schnelle Reaktion auf Probleme, und immer eine professionelle Lösung. Empfehlenswert!"</p>
+                    <p class="reference-author">Wohnungsbaugesellschaft Altona</p>
+                </div>
+                <div class="reference-card">
+                    <p>"Mit begard haben wir einen verlässlichen Partner gefunden. Die Hausmeisterdienste sind einfach vorbildlich."</p>
+                    <p class="reference-author">Privatimmobilienbesitzer</p>
+                </div>
+                <div class="reference-card">
+                    <p>"Sehr professionell und gewissenhaft. Das Team kümmert sich um alle Details. Herzlichen Dank!"</p>
+                    <p class="reference-author">Gewerbevermieter Hamburg</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact" class="page">
+        <section class="container">
+            <div class="section-header">
+                <h2>Kontakt</h2>
+                <p>Wir freuen uns auf Ihre Nachricht</p>
+            </div>
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h3>Kontaktinformationen</h3>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>Adresse</strong><br>
+                            Haldesdorfer Str. 72a<br>
+                            22179 Hamburg
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <strong>Telefon</strong><br>
+                            <a href="tel:+49406710005">+49 (40) 6710005</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="fas fa-fax"></i>
+                        <div>
+                            <strong>Fax</strong><br>
+                            <a href="fax:+49406710051">+49 (40) 6710051</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <strong>E-Mail</strong><br>
+                            <a href="mailto:info@begard.de">info@begard.de</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="fas fa-globe"></i>
+                        <div>
+                            <strong>Website</strong><br>
+                            <a href="https://www.begard.de">www.begard.de</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <h3>Nachricht senden</h3>
+                    <form onsubmit="handleSubmit(event)">
+                        <div class="form-group">
+                            <label for="name">Name *</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">E-Mail *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Telefon</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Betreff *</label>
+                            <input type="text" id="subject" name="subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Nachricht *</label>
+                            <textarea id="message" name="message" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-button">Nachricht senden</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Impressum Page -->
+    <div id="impressum" class="page">
+        <section class="container">
+            <div class="section-header">
+                <h2>Impressum</h2>
+            </div>
+            <div class="impressum-content">
+                <h3>Betreiber der Website</h3>
+                <p>
+                    <strong>begard Dienstleistungen</strong><br>
+                    Roland Wagner e.K.<br>
+                    Haldesdorfer Str. 72a<br>
+                    22179 Hamburg<br>
+                    <br>
+                    Telefon: <a href="tel:+49406710005">+49 (40) 6710005</a><br>
+                    Fax: <a href="fax:+49406710051">+49 (40) 6710051</a><br>
+                    E-Mail: <a href="mailto:info@begard.de">info@begard.de</a>
+                </p>
+
+                <h3>Steuernummer und Register</h3>
+                <p>
+                    Finanzamt: Itzehoe<br>
+                    Steuernummer: 18 019 20483<br>
+                    USt-IdNr.: DE 170309564<br>
+                    HRA: 1726
+                </p>
+
+                <h3>Zweites Unternehmen</h3>
+                <p>
+                    <strong>begard GmbH</strong><br>
+                    Geschäftsführer: Roland Wagner<br>
+                    Finanzamt: Hamburg-Altona<br>
+                    Steuernummer: 02 873 01537<br>
+                    HRB: 83361
+                </p>
+
+                <h3>Inhaltlich Verantwortliche/Gestaltung</h3>
+                <p>Jennifer Rusch</p>
+
+                <h3>Haftungshinweis</h3>
+                <p>Trotz sorgfältiger inhaltlicher Kontrolle übernehmen wir keine Haftung für die Inhalte externer Links. Für den Inhalt der verlinkten Seiten sind ausschließlich deren Betreiber verantwortlich.</p>
+
+                <h3>Datenschutz</h3>
+                <p>Wir respektieren Ihre Privatsphäre. Ihre personenbezogenen Daten werden ausschließlich zur Bearbeitung Ihrer Anfrage verwendet und nicht an Dritte weitergegeben.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>begard</h4>
+                    <p>Immobilien Dienstleistungen in Hamburg</p>
+                    <p style="margin-top: 1rem; font-size: 0.9rem;">"Erfolg ist Teamgeist"<br>Otto Happel</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Schnelllinks</h4>
+                    <a href="#" onclick="switchPage('home')">Startseite</a>
+                    <a href="#" onclick="switchPage('services')">Leistungen</a>
+                    <a href="#" onclick="switchPage('contact')">Kontakt</a>
+                    <a href="#" onclick="switchPage('impressum')">Impressum</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Kontakt</h4>
+                    <a href="tel:+49406710005">+49 (40) 6710005</a>
+                    <a href="mailto:info@begard.de">info@begard.de</a>
+                    <p>Haldesdorfer Str. 72a<br>22179 Hamburg</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 begard Dienstleistungen. Alle Rechte vorbehalten. | <a href="#" onclick="switchPage('impressum')" style="color: rgba(255,255,255,0.85);">Impressum</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const navButtons = document.querySelectorAll('.nav-btn');
+        const pages = document.querySelectorAll('.page');
+
+        navButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const pageId = button.getAttribute('data-page');
+                switchPage(pageId);
+            });
+        });
+
+        function switchPage(pageId) {
+            // Remove active class from all buttons and pages
+            navButtons.forEach(btn => btn.classList.remove('active'));
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Add active class to matching button and page
+            document.querySelector(`[data-page="${pageId}"]`).classList.add('active');
+            document.getElementById(pageId).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function handleSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            alert(`Vielen Dank, ${name}! Ihre Nachricht wurde empfangen. Wir werden uns schnellstmöglich bei Ihnen melden.`);
+            event.target.reset();
+        }
+    </script>
+</body>
+</html>
